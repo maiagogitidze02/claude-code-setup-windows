@@ -1,0 +1,109 @@
+{
+    "hooks":  {
+                  "PreToolUse":  [
+                                     {
+                                         "matcher":  "Bash|Write|Edit",
+                                         "hooks":  [
+                                                       {
+                                                           "type":  "command",
+                                                           "command":  "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command \"\u0026 \\\"$env:USERPROFILE\\.claude\\hooks\\scripts\\audit-log.ps1\\\"\""
+                                                       }
+                                                   ]
+                                     },
+                                     {
+                                         "matcher":  "Bash",
+                                         "hooks":  [
+                                                       {
+                                                           "type":  "command",
+                                                           "command":  "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command \"\u0026 \\\"$env:USERPROFILE\\.claude\\hooks\\scripts\\dev-server.ps1\\\"\""
+                                                       }
+                                                   ]
+                                     },
+                                     {
+                                         "matcher":  "Bash",
+                                         "hooks":  [
+                                                       {
+                                                           "type":  "command",
+                                                           "command":  "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command \"\u0026 \\\"$env:USERPROFILE\\.claude\\hooks\\scripts\\block-destructive.ps1\\\"\""
+                                                       }
+                                                   ]
+                                     }
+                                 ],
+                  "PostToolUse":  [
+                                      {
+                                          "matcher":  "Edit|Write",
+                                          "hooks":  [
+                                                        {
+                                                            "type":  "command",
+                                                            "command":  "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command \"\u0026 \\\"$env:USERPROFILE\\.claude\\hooks\\scripts\\auto-format.ps1\\\"\""
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "matcher":  "Edit|Write",
+                                          "hooks":  [
+                                                        {
+                                                            "type":  "command",
+                                                            "command":  "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command \"\u0026 \\\"$env:USERPROFILE\\.claude\\hooks\\scripts\\auto-lint.ps1\\\"\""
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "matcher":  "Edit|Write",
+                                          "hooks":  [
+                                                        {
+                                                            "type":  "command",
+                                                            "command":  "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command \"\u0026 \\\"$env:USERPROFILE\\.claude\\hooks\\scripts\\secret-scan.ps1\\\"\""
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "matcher":  "Edit|Write",
+                                          "hooks":  [
+                                                        {
+                                                            "type":  "command",
+                                                            "command":  "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command \"\u0026 \\\"$env:USERPROFILE\\.claude\\hooks\\scripts\\sensitive-file-guard.ps1\\\"\""
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "matcher":  "Edit|Write",
+                                          "hooks":  [
+                                                        {
+                                                            "type":  "command",
+                                                            "command":  "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command \"\u0026 \\\"$env:USERPROFILE\\.claude\\hooks\\scripts\\auto-backup.ps1\\\"\""
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "matcher":  "Edit|Write",
+                                          "hooks":  [
+                                                        {
+                                                            "type":  "command",
+                                                            "command":  "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command \"\u0026 \\\"$env:USERPROFILE\\.claude\\hooks\\scripts\\console-log-detector.ps1\\\"\""
+                                                        }
+                                                    ]
+                                      },
+                                      {
+                                          "matcher":  "Edit|Write",
+                                          "hooks":  [
+                                                        {
+                                                            "type":  "command",
+                                                            "command":  "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command \"\u0026 \\\"$env:USERPROFILE\\.claude\\hooks\\scripts\\ts-check.ps1\\\"\""
+                                                        }
+                                                    ]
+                                      }
+                                  ],
+                  "Stop":  [
+                               {
+                                   "matcher":  "",
+                                   "hooks":  [
+                                                 {
+                                                     "type":  "command",
+                                                     "command":  "powershell.exe -NoLogo -NoProfile -ExecutionPolicy Bypass -Command \"\u0026 \\\"$env:USERPROFILE\\.claude\\hooks\\scripts\\session-metrics-stop.ps1\\\"\""
+                                                 }
+                                             ]
+                               }
+                           ]
+              }
+}
